@@ -1,17 +1,18 @@
 # CSM Careers – Popeyes Now Hiring
 
-Hiring portal for CSM's Popeyes restaurants, branded **CSM Careers**. Applicants scan the QR flyer, enter a ZIP code, city, or county (or tap **Use my location**), and see the nearest restaurants. Each Apply button asks English or Español, then opens the job application pre-filled with the store number and position.
+Hiring portal for CSM's Popeyes and Andy's Frozen Custard restaurants, branded **CSM Careers**. Applicants scan the QR flyer, enter a ZIP code, city, or county (or tap **Use my location**), and see the nearest restaurants. Each Apply button asks English or Español, then opens the job application pre-filled with the store number and position.
 
 The whole page also has an **English | Español** switch at the top. Phones set to Spanish open in Spanish automatically, and a link ending in `?lang=es` always opens in Spanish (handy for a Spanish flyer). In Spanish, Apply goes straight to the Spanish form.
 
 **Live site:** https://falaklakhanyx-dotcom.github.io/popeyes-now-hiring/
+**Andy's tab:** https://falaklakhanyx-dotcom.github.io/popeyes-now-hiring/?brand=andys
 **Printable flyer:** https://falaklakhanyx-dotcom.github.io/popeyes-now-hiring/flyer.html
 
 ## What's on the page
 
 - **Search:** ZIP, city, or county, or **Use my location**. Results sort by distance; the closest store is tagged.
 - **Why work with us:** Weekly Pay · Flexible Schedules · Free Meal For Employees · Paid Training · Promotion Opportunities · Monthly Management Bonuses · Employee Discounts
-- **Open roles at every store:**
+- **Open roles at every Popeyes:**
 
   | Role | Type | Age |
   | --- | --- | --- |
@@ -20,7 +21,15 @@ The whole page also has an **English | Español** switch at the top. Phones set 
   | Shift Leader / AM | Full-time | 18+ |
   | General Manager | Full-time | 18+ |
 
-  18+ roles ask "Are you 18 or older?" before opening the form, and anyone who answers no is pointed to Team Member.
+- **Andy's Frozen Custard (Houston market):** #830 Clay Rd, Katy · #835 Barker Cypress, Houston · #850 W Holcombe Blvd, Houston
+
+  | Role | Type | Age |
+  | --- | --- | --- |
+  | Team Member | Full & part-time | 17+ |
+  | Shift Lead | Full-time | 17+ |
+  | General Manager | Full-time | 18+ |
+
+  Popeyes and Andy's each have their own tab above the results; the page opens on Popeyes. A link ending in `?brand=andys` (for example on an Andy's flyer's QR code) opens straight to the Andy's tab, and it combines with `&lang=es` for Spanish. Each store card also shows its brand. Roles with an age minimum ask "Are you 17/18 or older?" before opening the form. Anyone who answers no is pointed to a role they may still qualify for at that store, or asked to check back when they're old enough.
 - **The CSM Circle:** "Ask a Team Member About The CSM Circle! Eligible team members can earn $50,000."
 - **Grow your career:** Team Member → Shift Leader / AM → GM → DM → MM
 - No store count is shown anywhere (header, market buttons, or results).
@@ -38,8 +47,9 @@ The whole page also has an **English | Español** switch at the top. Phones set 
 
 These are in the `<script>` block of `index.html`:
 
-- `STORES`: one row per restaurant: `[market, store #, street, city, state, zip, phone, email, lat, lng]`
-- `DEFAULT_JOBS`: roles shown at every store. `title` is the Position name sent to the form and must match the form's choice exactly; `label` is an optional shorter name shown on the page; `minAge: 18` adds the age check.
+- `STORES`: one row per Popeyes: `[market, store #, street, city, state, zip, phone, email, lat, lng]`
+- `ANDYS_STORES` / `ANDYS_JOBS`: the Andy's Frozen Custard stores (same row format) and their roles
+- `DEFAULT_JOBS`: roles shown at every Popeyes. `title` is the Position name sent to the form and must match the form's choice exactly; `label` is an optional shorter name shown on the page; `minAge: 17` or `minAge: 18` adds the age check.
 - `JOB_ES` / `TYPE_ES`: Spanish names for each role and job type
 - `FORM_URL`: the job application form the Apply buttons open
 - `FORM_URL_ES` / `FORM_LANG_ES`: where the Español button goes. By default it's the same form with its Spanish translation (Forms → Settings → Multilingual → Español (México))

@@ -50,6 +50,14 @@
 
   main.wrap{padding-top:32px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px}
   .label{margin:0;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6B5444}
+  .brand-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid #E3CDBA}
+  .brand-tab{min-height:52px;padding:0 20px;margin-bottom:-2px;font-family:'Archivo',sans-serif;font-weight:800;font-size:17px;color:#6B5444;background:transparent;border:0;border-bottom:4px solid transparent;cursor:pointer}
+  .brand-tab:hover{color:#1C1410}
+  .brand-tab[aria-pressed="true"]{color:#1C1410;border-bottom-color:#C2410C}
+  @media (max-width:640px){
+    .brand-tabs{flex-wrap:nowrap}
+    .brand-tab{flex:1 1 0;padding:6px 8px;font-size:15px;line-height:1.2}
+  }
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .chip{min-height:44px;padding:0 18px;font-family:inherit;font-size:15px;font-weight:600;color:#1C1410;background:#fff;border:2px solid #E3CDBA;border-radius:999px;cursor:pointer}
   .chip[aria-pressed="true"]{font-weight:700;color:#fff;background:#1C1410;border-color:#1C1410}
@@ -183,7 +191,11 @@
   </section>
 
   <main class="wrap">
-    <div>
+    <div class="brand-tabs" role="group" aria-label="Choose a restaurant" data-t-aria="brandGroup">
+      <button type="button" class="brand-tab" data-act="brand" data-brand="popeyes" aria-pressed="true">Popeyes</button>
+      <button type="button" class="brand-tab" data-act="brand" data-brand="andys" aria-pressed="false">Andy's Frozen Custard</button>
+    </div>
+    <div id="marketBlock">
       <h2 class="label display" data-t="market">Market</h2>
       <div class="chips" id="chips"></div>
     </div>
@@ -224,7 +236,7 @@
 
   <footer>
     <div class="wrap">
-      <div data-t="footer1">Independently owned and operated Popeyes franchise restaurants. Equal opportunity employer.</div>
+      <div data-t="footer1">Independently owned and operated Popeyes and Andy's Frozen Custard franchise restaurants. Equal opportunity employer.</div>
       <div data-t="footer2">Questions? Call any location listed above.</div>
     </div>
   </footer>
@@ -394,6 +406,28 @@ var STORES = [
   ['bmt','4763','950 N Main St','Vidor','TX','77662','936-274-9245','popeyes4763@csmgroup.org',30.150,-94.001]
 ];
 
+// Andy's Frozen Custard (Houston). Same row format as STORES; these stores show ANDYS_JOBS.
+var ANDYS_JOBS = [
+  { title: 'Team Member', type: 'Full & part-time', minAge: 17 },
+  { title: 'Shift Lead', type: 'Full-time', minAge: 17 },
+  { title: 'General Manager', type: 'Full-time', minAge: 18 }
+];
+var ANDYS_STORES = [
+  ['hou','830','21807 Clay Rd','Katy','TX','77449','832-593-3010','830afc@gmail.com',29.832,-95.736],
+  ['hou','835','11450 Barker Cypress Rd','Houston','TX','77095','346-927-1465','835afc@gmail.com',29.894,-95.648],
+  ['hou','850','2348 W Holcombe Blvd, Ste 100','Houston','TX','77030','713-254-9998','holcombeblvd.tx@eatandys.com',29.704,-95.401]
+];
+
+// Brand shown on each store card. Every store is Popeyes unless it's listed in ANDYS_STORES.
+var BRANDS = { popeyes: 'Popeyes', andys: 'Andy’s Frozen Custard' };
+var BRAND_OF = {};
+ANDYS_STORES.forEach(function (r) {
+  if (!r[10]) r[10] = ANDYS_JOBS;
+  BRAND_OF[r[1]] = 'andys';
+  STORES.push(r);
+});
+function brandName(r) { return BRANDS[BRAND_OF[r[1]] || 'popeyes']; }
+
 var STATE_NAMES = { texas: 'TX', oklahoma: 'OK', louisiana: 'LA', arkansas: 'AR', 'new mexico': 'NM', missouri: 'MO', kansas: 'KS' };
 
 function milesBetween(a, b, c, d) {
@@ -434,7 +468,8 @@ var JOB_ES = {
   'Team Member': 'Miembro del equipo',
   'Cook': 'Cocinero(a)',
   'Shift Leader / Assistant Manager': 'Líder de turno / Gerente asistente',
-  'General Manager': 'Gerente general'
+  'General Manager': 'Gerente general',
+  'Shift Lead': 'Líder de turno'
 };
 
 var TYPE_ES = { 'Full & part-time': 'Tiempo completo y medio tiempo', 'Full-time': 'Tiempo completo', 'Part-time': 'Medio tiempo' };
@@ -464,6 +499,8 @@ var STR = {
     allMarkets: 'All markets',
     comingSoon: 'coming soon',
     allHiring: 'All restaurants hiring',
+    allHiringAndys: 'All Andy\'s Frozen Custard locations hiring',
+    brandGroup: 'Choose a restaurant',
     closestTo: 'Closest to {x}',
     yourLocation: 'your location',
     showing: 'Showing {m}',
@@ -482,7 +519,7 @@ var STR = {
     path4: 'DM',
     path5: 'MM',
     growCta: 'Find a restaurant near you',
-    footer1: 'Independently owned and operated Popeyes franchise restaurants. Equal opportunity employer.',
+    footer1: 'Independently owned and operated Popeyes and Andy\'s Frozen Custard franchise restaurants. Equal opportunity employer.',
     footer2: 'Questions? Call any location listed above.',
     closest: 'Closest to you',
     urgent: 'Urgently hiring',
@@ -520,6 +557,8 @@ var STR = {
     allMarkets: 'Todas las zonas',
     comingSoon: 'próximamente',
     allHiring: 'Todos los restaurantes que están contratando',
+    allHiringAndys: 'Todos los Andy\'s Frozen Custard que están contratando',
+    brandGroup: 'Elige un restaurante',
     closestTo: 'Más cercanos a {x}',
     yourLocation: 'tu ubicación',
     showing: 'Mostrando {m}',
@@ -538,7 +577,7 @@ var STR = {
     path4: 'Gerente de distrito',
     path5: 'Gerente de mercado',
     growCta: 'Encuentra un restaurante cerca de ti',
-    footer1: 'Restaurantes Popeyes franquiciados, de propiedad y operación independiente. Empleador con igualdad de oportunidades.',
+    footer1: 'Restaurantes franquiciados de Popeyes y Andy\'s Frozen Custard, de propiedad y operación independiente. Empleador con igualdad de oportunidades.',
     footer2: '¿Preguntas? Llama a cualquiera de los restaurantes de la lista.',
     closest: 'El más cercano',
     urgent: 'Contratación urgente',
@@ -570,8 +609,11 @@ function initialLang() {
   return /^es\b/i.test(first) ? 'es' : 'en';
 }
 
-var state = { query: '', market: 'all', origin: null, msg: null, limit: 0, flow: null, lang: 'en' };
+var state = { query: '', market: 'all', origin: null, msg: null, limit: 0, flow: null, lang: 'en', brand: 'popeyes' };
 state.lang = initialLang();
+// Popeyes and Andy's each have their own tab. A link ending in ?brand=andys opens on the Andy's tab (handy for an Andy's flyer).
+state.brand = (location.search.match(/[?&]brand=(popeyes|andys)\b/) || [])[1] || 'popeyes';
+function brandOf(r) { return BRAND_OF[r[1]] || 'popeyes'; }
 
 function applyStaticText() {
   document.documentElement.lang = state.lang;
@@ -641,7 +683,7 @@ function runSearch(raw) {
 
 // On phones the results start below the fold; bring them into view after a search.
 function scrollToResults() {
-  var el = document.querySelector('.results-head');
+  var el = document.querySelector('.brand-tabs');
   if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -662,7 +704,7 @@ function cardHtml(r, dist, isNearest) {
       ? '<a class="apply" href="' + esc(applyHref(r, j.title, 'es')) + '" target="_blank" rel="noopener">' + t('apply') + '</a>'
       : '<button type="button" class="apply" data-act="apply" data-store="' + esc(r[1]) + '" data-job="' + esc(j.title) + '" data-gated="' + gated + '">' + t('apply') + '</button>';
     return '<li class="role"><div class="role-info"><div class="role-title"><span>' + esc(jobLabel(j)) + '</span>' +
-      (gated ? '<span class="age">18+</span>' : '') + (needed ? '<span class="needed">' + t('neededNow') + '</span>' : '') +
+      (gated ? '<span class="age">' + j.minAge + '+</span>' : '') + (needed ? '<span class="needed">' + t('neededNow') + '</span>' : '') +
       '</div><span class="role-type">' + esc(typeLabel(j.type)) + '</span></div>' + btn + '</li>';
   }).join('');
   var gateHtml = '';
@@ -670,6 +712,9 @@ function cardHtml(r, dist, isNearest) {
     var es = flow.lang === 'es';
     var jobName = es ? (JOB_ES[flow.job] || flow.job) : flow.job;
     var langAttr = es ? ' lang="es"' : '';
+    var storeJobs = r[10] || DEFAULT_JOBS;
+    var flowJob = storeJobs.filter(function (j) { return j.title === flow.job; })[0] || {};
+    var age = flowJob.minAge || 18;
     if (flow.step === 'lang') {
       // Step 1: pick a language. Jobs without an age check go straight to the form.
       var langBtn = function (lang, label, l) {
@@ -683,20 +728,28 @@ function cardHtml(r, dist, isNearest) {
         '<div class="gate-btns">' + langBtn('en', 'English', 'en') + langBtn('es', 'Español', 'es') + '</div>' +
         '<button type="button" class="gate-cancel" data-act="flow-close">Cancel · Cancelar</button></div>';
     } else if (flow.step === 'ask') {
-      // Step 2 (18+ roles only): age check in the chosen language.
+      // Step 2 (roles with a minimum age only): age check in the chosen language.
       gateHtml = '<div class="gate" role="dialog" aria-label="' + (es ? 'Requisito de edad' : 'Age requirement') + '"' + langAttr + '>' +
-        '<div class="gate-q display">' + esc(es ? 'Para el puesto de ' + jobName + ' debes tener 18 años o más.' : jobName + ' applicants must be 18 or older.') + '</div>' +
-        '<div class="gate-sub">' + (es ? '¿Tienes 18 años o más?' : 'Are you 18 years of age or older?') + '</div>' +
-        '<div class="gate-btns"><a class="gate-yes" href="' + esc(applyHref(r, flow.job, flow.lang)) + '" target="_blank" rel="noopener" data-act="flow-done">' + (es ? 'Sí, tengo 18 o más' : 'Yes, I\'m 18+') + '</a>' +
-        '<button type="button" class="gate-no" data-act="age-no">' + (es ? 'No, tengo menos de 18' : 'No, I\'m under 18') + '</button></div></div>';
+        '<div class="gate-q display">' + esc(es ? 'Para el puesto de ' + jobName + ' debes tener ' + age + ' años o más.' : jobName + ' applicants must be ' + age + ' or older.') + '</div>' +
+        '<div class="gate-sub">' + (es ? '¿Tienes ' + age + ' años o más?' : 'Are you ' + age + ' years of age or older?') + '</div>' +
+        '<div class="gate-btns"><a class="gate-yes" href="' + esc(applyHref(r, flow.job, flow.lang)) + '" target="_blank" rel="noopener" data-act="flow-done">' + (es ? 'Sí, tengo ' + age + ' o más' : 'Yes, I\'m ' + age + '+') + '</a>' +
+        '<button type="button" class="gate-no" data-act="age-no">' + (es ? 'No, tengo menos de ' + age : 'No, I\'m under ' + age) + '</button></div></div>';
     } else if (flow.step === 'no') {
+      // Point them to the role at this store with the lowest age requirement, if there's one they might qualify for.
+      var alt = storeJobs.filter(function (j) { return (j.minAge || 0) < age; })
+        .sort(function (a, b) { return (a.minAge || 0) - (b.minAge || 0); })[0];
+      var altName = alt ? (es ? (JOB_ES[alt.title] || alt.title) : (alt.label || alt.title)) : '';
+      var altText = alt
+        ? (es ? 'Aún puedes solicitar el puesto de ' + altName + ' en este restaurante' + (alt.minAge ? ' si tienes ' + alt.minAge + ' años o más.' : '.')
+              : 'You can still apply for a ' + altName + ' position at this restaurant' + (alt.minAge ? ' if you\'re ' + alt.minAge + ' or older.' : '.'))
+        : (es ? '¡Vuelve cuando cumplas ' + age + '!' : 'Please check back when you turn ' + age + '!');
       gateHtml = '<div class="denied" role="status"' + langAttr + '>' +
-        '<div class="denied-q">' + esc(es ? 'Lo sentimos, debes tener 18 años o más para el puesto de ' + jobName + '.' : 'Sorry, you must be 18 or older to apply for ' + jobName + '.') + '</div>' +
-        '<div class="denied-sub">' + (es ? 'Aún puedes solicitar el puesto de Miembro del equipo en este restaurante.' : 'You can still apply for a Team Member position at this restaurant.') + '</div>' +
+        '<div class="denied-q">' + esc(es ? 'Lo sentimos, debes tener ' + age + ' años o más para el puesto de ' + jobName + '.' : 'Sorry, you must be ' + age + ' or older to apply for ' + jobName + '.') + '</div>' +
+        '<div class="denied-sub">' + esc(altText) + '</div>' +
         '<button type="button" class="ok" data-act="flow-close">' + (es ? 'Entendido' : 'OK') + '</button></div>';
     }
   }
-  var mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Popeyes ' + r[2] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5]);
+  var mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(brandName(r) + ' ' + r[2] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5]);
   var distText = dist === null ? '' : (dist < 10 ? dist.toFixed(1) : Math.round(dist)) + ' mi';
   var badges = (isNearest ? '<div class="nearest">' + t('closest') + '</div>' : '') +
     (isUrgent ? '<div class="urgent">' + BOLT_ICON + t('urgent') + '</div>' : '');
@@ -704,7 +757,7 @@ function cardHtml(r, dist, isNearest) {
     '<div class="card-top"><div class="card-id">' +
       (badges ? '<div class="badges">' + badges + '</div>' : '') +
       '<h3 class="display">' + esc(r[3]) + '</h3>' +
-      '<div class="meta">' + t('restaurant') + ' #' + esc(r[1]) + ' · ' + esc(marketName[r[0]] || '') + '</div></div>' +
+      '<div class="meta">' + esc(brandName(r)) + ' #' + esc(r[1]) + ' · ' + esc(marketName[r[0]] || '') + '</div></div>' +
       (dist !== null ? '<div class="dist display">' + esc(distText) + '</div>' : '') +
     '</div>' +
     '<a class="addr" href="' + esc(mapHref) + '" target="_blank" rel="noopener">' + esc(r[2]) + '<br>' + esc(r[3] + ', ' + r[4] + ' ' + r[5]) + '</a>' +
@@ -716,7 +769,15 @@ function cardHtml(r, dist, isNearest) {
 
 function render() {
   var st = state;
-  var list = STORES.filter(function (r) { return st.market === 'all' || r[0] === st.market; }).map(function (r) {
+  var brandStores = STORES.filter(function (r) { return brandOf(r) === st.brand; });
+  document.querySelectorAll('[data-act="brand"]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-brand') === st.brand));
+  });
+  // Andy's stores are all in one market, so its tab skips the market buttons.
+  var brandMarkets = MARKETS.filter(function (m) { return brandStores.some(function (r) { return r[0] === m.id; }); });
+  var oneMarket = st.brand !== 'popeyes' && brandMarkets.length === 1;
+  $('marketBlock').hidden = oneMarket;
+  var list = brandStores.filter(function (r) { return st.market === 'all' || r[0] === st.market; }).map(function (r) {
     return { r: r, d: st.origin ? milesBetween(st.origin.la, st.origin.lo, r[8], r[9]) : null };
   });
   if (st.origin) list.sort(function (a, b) { return a.d - b.d; });
@@ -728,17 +789,17 @@ function render() {
   var limit = st.limit || PAGE_SIZE;
   var shown = list.slice(0, limit);
 
-  var counts = { all: STORES.length };
-  STORES.forEach(function (r) { counts[r[0]] = (counts[r[0]] || 0) + 1; });
+  var counts = { all: brandStores.length };
+  brandStores.forEach(function (r) { counts[r[0]] = (counts[r[0]] || 0) + 1; });
   $('chips').innerHTML = [{ id: 'all', name: t('allMarkets') }].concat(MARKETS).map(function (m) {
     var n = counts[m.id] || 0;
     var label = m.name + (m.id === 'all' || n ? '' : ' · ' + t('comingSoon'));
     return '<button type="button" class="chip" data-act="market" data-id="' + esc(m.id) + '" aria-pressed="' + (st.market === m.id) + '">' + esc(label) + '</button>';
   }).join('');
 
-  var mName = st.market === 'all' ? t('allMarketsLower') : marketName[st.market];
+  var mName = oneMarket ? brandMarkets[0].name : st.market === 'all' ? t('allMarketsLower') : marketName[st.market];
   $('msg').textContent = st.msg ? t(st.msg.k, st.msg) : '';
-  $('heading').textContent = st.origin ? t('closestTo', { x: st.origin.mine ? t('yourLocation') : st.origin.label }) : t('allHiring');
+  $('heading').textContent = st.origin ? t('closestTo', { x: st.origin.mine ? t('yourLocation') : st.origin.label }) : t(st.brand === 'andys' ? 'allHiringAndys' : 'allHiring');
   $('subheading').textContent = t(st.origin ? 'sortedBy' : 'showing', { m: mName });
   $('empty').hidden = list.length !== 0;
   $('grid').innerHTML = shown.map(function (x, i) { return cardHtml(x.r, x.d, !!st.origin && i === 0); }).join('');
@@ -762,6 +823,16 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     $('find').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('loc').focus({ preventScroll: true });
+  }
+  else if (act === 'brand') {
+    var brand = el.getAttribute('data-brand');
+    // Keep the tab in the link so a shared or refreshed page opens on the same brand.
+    try {
+      var u = new URL(location.href);
+      if (brand === 'popeyes') u.searchParams.delete('brand'); else u.searchParams.set('brand', brand);
+      history.replaceState(null, '', u);
+    } catch (err) {}
+    setState({ brand: brand, market: 'all', limit: 0, flow: null });
   }
   else if (act === 'market') setState({ market: el.getAttribute('data-id'), limit: 0 });
   else if (act === 'more') setState({ limit: 999 });
