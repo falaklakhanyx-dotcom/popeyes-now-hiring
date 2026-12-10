@@ -331,6 +331,7 @@ var STORES = [
   ['hou','11105','202 Airtex Dr','Houston','TX','77090','281-248-4077','popeyesairtex@gmail.com',30.017,-95.447],
   ['hou','11475','3136 FM 1960','Houston','TX','77068','281-583-1331','popeyes11475@gmail.com',30.007,-95.490],
   ['hou','11566','25764 Loop 494','Porter','TX','77365','281-577-8150','popeyes11566@gmail.com',30.124,-95.269],
+  ['hou','16425','21467 FM 1314','Porter','TX','77365','','',30.124,-95.269],
   ['hou','11703','8415 FM 1960 Bypass Rd W','Humble','TX','77338','281-883-4421','popeyes11703@gmail.com',30.004,-95.282],
   ['hou','11864','6070 FM 2920','Spring','TX','77379','281-251-5841','popeyes11864@gmail.com',30.038,-95.533],
   ['hou','12210','5615 FM 1488','Magnolia','TX','77354','832-521-5516','popeyes12210@gmail.com',30.233,-95.550],
@@ -763,7 +764,7 @@ function cardHtml(r, dist, isNearest) {
     '<a class="addr" href="' + esc(mapHref) + '" target="_blank" rel="noopener">' + esc(r[2]) + '<br>' + esc(r[3] + ', ' + r[4] + ' ' + r[5]) + '</a>' +
     '<div><div class="roles-label">' + t('openRoles') + '</div><ul class="roles">' + jobs + '</ul></div>' +
     gateHtml +
-    '<div class="card-foot"><a class="call" href="tel:+1' + phone.replace(/\D/g, '') + '">' + PHONE_ICON + esc(phone) + '</a></div>' +
+    (phone ? '<div class="card-foot"><a class="call" href="tel:+1' + phone.replace(/\D/g, '') + '">' + PHONE_ICON + esc(phone) + '</a></div>' : '') +
   '</article>';
 }
 
